@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusat Dashboard · BPJS Ketenagakerjaan</title>
+<meta name="description" content="Pusat Dashboard operasional BPJS Ketenagakerjaan">
+<meta name="theme-color" content="#050a18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a18'/%3E%3Cpath d='M16 44V30m10 14V20m10 24V26m10 18V16' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;height:100%;background:#050a18;color:#e8f0ff;font-family:system-ui,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s ease}
+  iframe.on{opacity:1}
+  .load{position:fixed;inset:0;display:grid;place-items:center;gap:14px;text-align:center}
+  .ring{width:44px;height:44px;border-radius:50%;border:3px solid rgba(34,211,238,.2);border-top-color:#22d3ee;animation:spin .9s linear infinite;margin:auto}
+  .load p{margin:12px 0 0;font-size:.85rem;letter-spacing:.18em;color:#7dd3fc}
+  .load a{color:#a5f3fc;font-size:.85rem}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.ring{animation:none}}
+</style>
+</head>
+<body>
+<div class="load" id="load">
+  <div><div class="ring"></div><p>MEMUAT PUSAT DASHBOARD</p>
+  <a id="fallback" href="#" target="_top" hidden>Tidak muncul? Buka langsung</a></div>
+</div>
+<iframe id="app" title="Pusat Dashboard" allow="clipboard-write; fullscreen"></iframe>
+<script>
+  // Ganti dengan URL /exec web app Apps Script (deployment yang aktif)
+  var APP_URL = "https://script.google.com/macros/s/AKfycbysOSJo4Hl7DmhI2E1J71d2g-l6g8Q7b8bLMg_o8SUpY557dzjnYJZChqn4pyVEDFgSPQ/exec";
+  var f = document.getElementById('app'), fb = document.getElementById('fallback');
+  fb.href = APP_URL;
+  f.onload = function(){ f.classList.add('on'); document.getElementById('load').style.display='none'; };
+  f.src = APP_URL;
+  setTimeout(function(){ fb.hidden = false; }, 6000);
+</script>
+</body>
+</html>
